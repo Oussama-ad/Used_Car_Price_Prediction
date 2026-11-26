@@ -5,5 +5,30 @@ from sklearn.preprocessing import StandardScaler
 import pandas as pd 
 import numpy as np 
 
-scaler = StandardScaler() ; 
-model= LinearRegression(); 
+# scaler = StandardScaler() ; 
+# model= LinearRegression(); 
+df= pd.read_csv('used_cars.csv') 
+
+
+# print(df.head())  
+# print(df.isna().sum())
+# print(df.shape[0],df.shape[1])
+
+
+#print(df["accident"].isna().sum()) # 113 nan values in the accident column 
+
+#fixing the price feature ( our y )
+df["price"]=df["price"].str.replace(r"[^\d]","",regex=True).astype(int) # we change the price type to integer and chages his format 
+
+# fixing the accident feature  
+
+# print(df.groupby(df["accident"].fillna("MISSING"))["price"].agg(["count","median"]))
+df["accident"] = df["accident"].fillna("MISSING")
+df["has_accident"]= ((df["accident"]=="None reported") | (df["accident"]=="MISSING") ).astype(int) 
+df.drop(columns=["accident"],inplace=True) 
+
+# fixing the milage feature 
+
+df["milage"]=df["milage"].str.replace(r"[^\d]","",regex=True).astype(int)
+
+print(df.head())
