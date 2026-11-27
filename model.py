@@ -31,4 +31,10 @@ df.drop(columns=["accident"],inplace=True)
 
 df["milage"]=df["milage"].str.replace(r"[^\d]","",regex=True).astype(int)
 
+#fixing the clean_title 
+# print(df.groupby(df["clean_title"].fillna("MISSING"))["price"].agg(["count","median"])) # missing values median > Yes median 
+
+df["clean_title_2"] = (df["clean_title"].fillna("MISSING")!="Yes").astype(int)
+df.drop(columns=["clean_title"],inplace=True)
+
 print(df.head())
