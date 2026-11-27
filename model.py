@@ -37,4 +37,16 @@ df["milage"]=df["milage"].str.replace(r"[^\d]","",regex=True).astype(int)
 df["clean_title_2"] = (df["clean_title"].fillna("MISSING")!="Yes").astype(int)
 df.drop(columns=["clean_title"],inplace=True)
 
-print(df.head())
+#fixing the fuel type feature 
+df["fuel_type"]=df["fuel_type"].replace({"not supported":"Other" , "–":"Other"})
+df["fuel_type"]=df["fuel_type"].fillna("Unknown")
+print(df.groupby(df["fuel_type"])["price"].agg(["count","median"]))
+
+# print(df[df["fuel_type"]=="Unknown"]["engine"].head(10)) # electrical cars !!! 
+#we count how many fuels are hybrid or gasoline or disel or electric  to confirm whether to transform the unknown section to electrical or other fuel types 
+
+uk= df[df["fuel_type"]=="Unknown"]["engine"]  
+for word  in ["Gasoline", "Diesel", "Hybrid", "Electric"]: 
+    print(uk.str.contains(word,na=False).sum())
+#here we confirmed that 165 out of 170 cars in the unknown are  electrical     
+# print(df.head())
